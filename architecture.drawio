@@ -1,0 +1,90 @@
+<mxfile host="Electron">
+  <diagram id="telemetry-draft" name="Вариант 2">
+    <mxGraphModel dx="1294" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1070" pageHeight="630" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="stream-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="Принимаем показания" vertex="1">
+          <mxGeometry height="26" width="320" x="30" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Датчики температуры&lt;br&gt;(Python-генератор)" vertex="1">
+          <mxGeometry height="64" width="185" x="30" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Kafka&lt;br&gt;Журнал показаний" vertex="1">
+          <mxGeometry height="62" width="145" x="275" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#F0F4F8,#0C0E0F);strokeColor=#666666;fontSize=14;" value="Обработчик на Python&lt;br&gt;Проверяет данные и event_id&lt;br&gt;Закрывает окна по watermark" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="rejects" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Карантин в PostgreSQL&lt;br&gt;Сообщение и причина" vertex="1">
+          <mxGeometry height="62" width="185" x="840" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="Пишем в PostgreSQL" vertex="1">
+          <mxGeometry height="25" width="230" x="30" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="checkpoint" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Checkpoint&lt;br&gt;Следующий offset и&lt;br&gt;макс. время измерения" vertex="1">
+          <mxGeometry height="72" width="182" x="255" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="readings" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="readings&lt;br&gt;Одна запись на event_id&lt;br&gt;Поздние тоже храним" vertex="1">
+          <mxGeometry height="82" width="230" x="485" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="live" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#F0F4F8,#0E1112);strokeColor=#666666;fontSize=14;" value="minute_live&lt;br&gt;Число показаний и сумма&lt;br&gt;за минуту по датчику" vertex="1">
+          <mxGeometry height="78" width="200" x="825" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="batch-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="Пересчитываем суточный отчёт" vertex="1">
+          <mxGeometry height="26" width="410" x="10" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="SQL-пересчёт (batch)&lt;br&gt;Группировка по дню UTC&lt;br&gt;и датчику" vertex="1">
+          <mxGeometry height="72" width="230" x="485" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="daily" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#F0F4F8,#0C0F0F);strokeColor=#666666;fontSize=14;" value="daily_report&lt;br&gt;Число, сумма и средняя&lt;br&gt;Включая поздние показания" vertex="1">
+          <mxGeometry height="78" width="200" x="825" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor-kafka" edge="1" parent="1" source="sensor" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" target="kafka" value="json">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kafka-worker" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" target="worker" value="offset">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-rejects" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" target="rejects" value="брак / конфликт ID">
+          <mxGeometry relative="1" x="0.04" y="15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-checkpoint" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;startArrow=block;endArrow=block;exitX=0.15;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="checkpoint" value="читаем и сохраняем">
+          <mxGeometry relative="1" x="-0.0903" y="-9" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="520" y="249" />
+              <mxPoint x="346" y="249" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-readings" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="readings" value="уникальные">
+          <mxGeometry relative="1" x="0.4783" y="40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-live" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.85;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="live" value="новое событие, окно ещё открыто">
+          <mxGeometry relative="1" x="0.1259" y="9" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="681" y="249" />
+              <mxPoint x="925" y="249" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="readings-batch" edge="1" parent="1" source="readings" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="batch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="batch-daily" edge="1" parent="1" source="batch" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="daily">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
